@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M&M Styllo PET — Pet Shop & Banho e Tosa</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent-yellow: #F6C84C;
+      --accent-blue: #9AD3F5;
+      --accent-green: #10B981;
+      --text-dark: #0F172A;
+      --muted: #6B7280;
+    }
+    body{font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    .img-placeholder{
+      background:linear-gradient(135deg, rgba(154,211,245,0.06), rgba(246,200,76,0.06));
+      border: 2px dashed rgba(15,23,42,0.06);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);
+      text-align:center;
+      padding:1rem;
+    }
+    .sticky-shadow{box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+    /* ensure tappable targets */
+    .touch-target { padding: .6rem 1rem; border-radius: .5rem; }
+  </style>
+</head>
+<body class="bg-white text-[color:var(--text-dark)] antialiased">
+
+  <!-- HEADER -->
+  <header class="fixed w-full z-40 bg-white/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent-yellow),var(--accent-blue));">
+            <span class="text-white font-extrabold">M&M</span>
+          </div>
+          <div>
+            <div class="text-sm font-semibold">M&M Styllo PET</div>
+            <div class="text-xs text-slate-500 -mt-0.5">Pet Shop · Banho & Tosa · Táxi Dog</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Navegação principal">
+          <a href="#servicos" class="text-slate-700 hover:text-slate-900">Serviços</a>
+          <a href="#sobre" class="text-slate-700 hover:text-slate-900">Sobre</a>
+          <a href="#faq" class="text-slate-700 hover:text-slate-900">FAQ</a>
+          <a href="#contato" class="text-slate-700 hover:text-slate-900">Contato</a>
+          <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 bg-[color:var(--accent-green)] text-white px-4 py-2 rounded-md shadow-sm touch-target">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 3 3 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </nav>
+
+        <div class="md:hidden">
+          <button id="btnMenu" aria-label="Abrir menu" aria-expanded="false" class="p-2 rounded-md border border-slate-200 touch-target">
+            <svg id="iconMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="iconMenuClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-slate-100" role="menu" aria-label="Menu móvel">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#servicos" class="block touch-target" role="menuitem">Serviços</a>
+        <a href="#sobre" class="block touch-target" role="menuitem">Sobre</a>
+        <a href="#faq" class="block touch-target" role="menuitem">FAQ</a>
+        <a href="#contato" class="block touch-target" role="menuitem">Contato</a>
+        <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es" target="_blank" rel="noopener" class="block mt-2 bg-[color:var(--accent-green)] text-white text-center py-3 rounded-md touch-target" role="menuitem">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20" id="top">
+
+    <!-- HERO -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-sm font-medium text-[color:var(--accent-blue)]">Pet Shop · Banho & Tosa · Táxi Dog</p>
+          <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight text-[color:var(--text-dark)]">
+            Seu pet estiloso e bem cuidado, sempre.
+          </h1>
+          <p class="mt-4 text-slate-600 max-w-xl">
+            Produtos selecionados, banho e tosa com carinho e transporte seguro até nossa loja. Agende pelo WhatsApp.
+          </p>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20agendar%20um%20banho%20e%20tosa" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[color:var(--accent-yellow)] text-[color:var(--text-dark)] px-5 py-3 rounded-lg font-semibold shadow touch-target">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a9.5 9.5 0 1 0-2.6 6.1L22 22l-4.4-1.2A9.5 9.5 0 0 0 21 11.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Agendar banho & tosa</span>
+            </a>
+
+            <a href="#servicos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-slate-200 px-4 py-3 rounded-lg text-sm text-slate-700 hover:bg-slate-50 touch-target">
+              Ver serviços
+            </a>
+          </div>
+
+          <ul class="mt-6 flex flex-col sm:flex-row gap-2 text-sm text-slate-500">
+            <li><strong class="text-slate-700">Endereço:</strong> R. Conselheiro Nébias, 269 — Campos Elíseos</li>
+            <li class="pl-0 sm:pl-4 border-l sm:border-l border-transparent sm:border-slate-100"><strong class="text-slate-700">WhatsApp:</strong> (11) 95349-0026</li>
+          </ul>
+
+          <div class="mt-4 text-sm">
+            <a href="https://www.instagram.com/mmstyllo?igshid=NDk5N2NlZjQ%3D" target="_blank" rel="noopener" class="text-[color:var(--accent-blue)] hover:underline">@mmstyllo</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="rounded-xl overflow-hidden img-placeholder h-56 sm:h-80">
+            <span>[IMAGEM: fachada da loja com logo M&M Styllo e vitrine de acessórios — substituir pela foto real]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-slate-100" />
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold text-[color:var(--text-dark)]">Serviços</h2>
+      <p class="mt-2 text-slate-600 max-w-2xl">Soluções práticas para o dia a dia do seu pet — escolha e fale conosco pelo WhatsApp.</p>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card template: full width on mobile, equal height -->
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">🛁</div>
+            <div>
+              <h3 class="font-semibold text-lg">Banho & Tosa</h3>
+              <p class="mt-1 text-sm text-slate-600">Higiene completa, tosa personalizada e produtos adequados para cada pelagem.</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20quero%20agendar%20banho%20e%20tosa" target="_blank" rel="noopener" class="block w-full text-center bg-[color:var(--accent-green)] text-white py-2 rounded-md touch-target">Agendar</a>
+          </div>
+        </article>
+
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">🚕</div>
+            <div>
+              <h3 class="font-semibold text-lg">Táxi Dog</h3>
+              <p class="mt-1 text-sm text-slate-600">Transporte seguro porta a porta para banho, consultas e compras na loja.</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20T%C3%A1xi%20Dog" target="_blank" rel="noopener" class="block w-full text-center bg-[color:var(--accent-yellow)] text-[color:var(--text-dark)] py-2 rounded-md touch-target">Solicitar</a>
+          </div>
+        </article>
+
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">🦴</div>
+            <div>
+              <h3 class="font-semibold text-lg">Acessórios para dog</h3>
+              <p class="mt-1 text-sm text-slate-600">Coleiras, brinquedos, camas e itens selecionados para conforto e estilo.</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20quero%20ver%20acess%C3%B3rios" target="_blank" rel="noopener" class="block w-full text-center border border-slate-200 py-2 rounded-md touch-target">Ver opções</a>
+          </div>
+        </article>
+
+        <!-- Inferidos -->
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">🍖</div>
+            <div>
+              <h3 class="font-semibold text-lg">Rações e petiscos</h3>
+              <p class="mt-1 text-sm text-slate-600">Linha de rações e snacks para diferentes idades e necessidades. <!-- INFERIDO: revisar com cliente --></p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20quero%20informacoes%20sobre%20racoes" target="_blank" rel="noopener" class="block w-full text-center bg-[color:var(--accent-green)] text-white py-2 rounded-md touch-target">Consultar</a>
+          </div>
+        </article>
+
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">💊</div>
+            <div>
+              <h3 class="font-semibold text-lg">Medicamentos e orientações</h3>
+              <p class="mt-1 text-sm text-slate-600">Suporte para compra de produtos de saúde e orientação básica. <!-- INFERIDO: revisar com cliente --></p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20orienta%C3%A7%C3%B5es" target="_blank" rel="noopener" class="block w-full text-center border border-slate-200 py-2 rounded-md touch-target">Pedir</a>
+          </div>
+        </article>
+
+        <article class="p-5 border rounded-lg flex flex-col justify-between h-full">
+          <div class="flex items-start gap-3">
+            <div class="text-3xl">🚚</div>
+            <div>
+              <h3 class="font-semibold text-lg">Entrega de produtos</h3>
+              <p class="mt-1 text-sm text-slate-600">Delivery local de ração e acessórios para sua comodidade. <!-- INFERIDO: revisar com cliente --></p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20quero%20saber%20sobre%20entrega" target="_blank" rel="noopener" class="block w-full text-center bg-[color:var(--accent-yellow)] text-[color:var(--text-dark)] py-2 rounded-md touch-target">Solicitar</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-t border-slate-100" />
+
+    <!-- SOBRE -->
+    <section id="sobre" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="text-sm font-medium text-[color:var(--accent-blue)]">Quem somos</p>
+          <h2 class="mt-2 text-2xl font-bold text-[color:var(--text-dark)]">M&M Styllo — cuidado e estilo para seu pet</h2>
+          <p class="mt-4 text-slate-600">Somos um pet shop local focado em atendimento próximo e produtos selecionados. Nosso objetivo é facilitar a rotina do tutor com serviços confiáveis e transporte seguro.</p>
+          <p class="mt-3 text-slate-600">Banho e tosa com atenção individual, táxi dog para quem precisa de transporte e uma curadoria de acessórios para deixar seu pet confortável e estiloso.</p>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <div class="p-3 rounded-md bg-slate-50 text-sm"><strong>Atendimento personalizado</strong></div>
+            <div class="p-3 rounded-md bg-slate-50 text-sm"><strong>Produtos selecionados</strong></div>
+            <div class="p-3 rounded-md bg-slate-50 text-sm"><strong>Retirada e entrega local</strong></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rounded-xl overflow-hidden img-placeholder h-56 sm:h-64">
+            <span>[IMAGEM: foto da vitrine com coleiras e brinquedos; ou foto da equipe sorrindo — substituir pela foto real]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-slate-100" />
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold text-[color:var(--text-dark)]">Perguntas frequentes</h2>
+      <div class="mt-6 space-y-3">
+        <details class="p-4 border rounded-lg">
+          <summary class="font-medium">Como agendo banho e tosa?</summary>
+          <div class="mt-2 text-sm text-slate-600">Agende pelo WhatsApp informando porte do animal e preferência de horário; confirmamos disponibilidade.</div>
+        </details>
+
+        <details class="p-4 border rounded-lg">
+          <summary class="font-medium">O Táxi Dog atende minha região?</summary>
+          <div class="mt-2 text-sm text-slate-600">Atendemos áreas próximas a Campos Elíseos; envie seu endereço para cotação do transporte.</div>
+        </details>
+
+        <details class="p-4 border rounded-lg">
+          <summary class="font-medium">Vocês fazem entrega de ração?</summary>
+          <div class="mt-2 text-sm text-slate-600">Sim — entregas locais com taxa variável; peça orçamento pelo WhatsApp.</div>
+        </details>
+
+        <details class="p-4 border rounded-lg">
+          <summary class="font-medium">Quais formas de pagamento?</summary>
+          <div class="mt-2 text-sm text-slate-600">Aceitamos PIX, cartão e dinheiro. Para alguns serviços pode ser solicitado sinal.</div>
+        </details>
+
+        <details class="p-4 border rounded-lg">
+          <summary class="font-medium">Preciso levar carteira de vacinação?</summary>
+          <div class="mt-2 text-sm text-slate-600">Para alguns serviços de saúde e hospedagem recomendamos ter vacinas em dia; consulte caso a caso.</div>
+        </details>
+      </div>
+    </section>
+
+    <hr class="border-t border-slate-100" />
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-12 bg-[color:var(--accent-green)] text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-6 items-center">
+          <div>
+            <h2 class="text-2xl font-bold">Pronto para agendar?</h2>
+            <p class="mt-2 text-slate-100 max-w-lg">Marque banho & tosa, solicite o Táxi Dog ou peça entrega de produtos pelo WhatsApp — resposta rápida.</p>
+
+            <div class="mt-6">
+              <a href="https://wa.me/5511953490026?text=Ol%C3%A1%20M%26M%20Styllo%2C%20gostaria%20de%20agendar" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center gap-3 bg-white text-[color:var(--text-dark)] px-5 py-3 rounded-lg font-semibold shadow touch-target justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a9.5 9.5 0 1 0-2.6 6.1L22 22l-4.4-1.2A9.5 9.5 0 0 0 21 11.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>WhatsApp — (11) 95349-0026</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white/10 p-4 rounded-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <strong>Endereço</strong>
+                <p class="mt-1">R. Conselheiro Nébias, 269<br/>Campos Elíseos — São Paulo, SP<br/>01203-000</p>
+              </div>
+              <div>
+                <strong>Horário</strong>
+                <p class="mt-1">Seg–Qui 09:30–19:00<br/>Sex 09:30–19:30<br/>Sáb 10:00–17:00<br/>Dom — fechado</p>
+              </div>
+            </div>
+
+            <div class="mt-4 img-placeholder rounded-md h-36 flex items-center justify-center">
+              <span>[MAPA: incorporar Google Maps via iframe — substituir pelo embed real]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <div class="text-white font-bold">M&M Styllo PET</div>
+            <div class="text-sm mt-2">Pet Shop · Banho & Tosa · Táxi Dog · Acessórios</div>
+          </div>
+
+          <div>
+            <div class="font-semibold">Links</div>
+            <ul class="mt-2 text-sm space-y-1">
+              <li><a href="#servicos" class="hover:underline">Serviços</a></li>
+              <li><a href="#sobre" class="hover:underline">Sobre</a></li>
+              <li><a href="#faq" class="hover:underline">FAQ</a></li>
+              <li><a href="#contato" class="hover:underline">Contato</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="font-semibold">Contato</div>
+            <div class="mt-2 text-sm">
+              <div>WhatsApp: <a href="https://wa.me/5511953490026" class="text-[color:var(--accent-yellow)] hover:underline">(11) 95349-0026</a></div>
+              <div class="mt-1">R. Conselheiro Nébias, 269 — Campos Elíseos, SP</div>
+              <div class="mt-1"><a href="https://www.instagram.com/mmstyllo?igshid=NDk5N2NlZjQ%3D" target="_blank" rel="noopener" class="hover:underline text-slate-300">Instagram @mmstyllo</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-slate-800 pt-4 text-sm text-slate-400 flex items-center justify-between">
+          <div>© <span id="year"></span> M&M Styllo PET. Todos os direitos reservados.</div>
+          <div>Site desenvolvido com cuidado</div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle with aria
+    const btn = document.getElementById('btnMenu');
+    const mobileNav = document.getElementById('mobileNav');
+    const iconOpen = document.getElementById('iconMenuOpen');
+    const iconClose = document.getElementById('iconMenuClose');
+
+    btn.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    // close mobile menu when a link is clicked (better UX on mobile)
+    mobileNav.querySelectorAll('a[href^="#"], a[role="menuitem"]').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // sticky header shadow on scroll
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 10) header.classList.add('sticky-shadow');
+      else header.classList.remove('sticky-shadow');
+    });
+
+    // Improve focus outlines for keyboard users
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
